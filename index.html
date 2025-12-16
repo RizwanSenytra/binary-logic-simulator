@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binary Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="page">
+    <h1>Binary Logic Simulator</h1>
+
+    <!-- Toolbar to add switches / gates -->
+    <section class="toolbar">
+        <button id="add-switch-btn">Add Switch</button>
+        <button id="add-and-btn">Add AND Gate</button>
+        <button id="add-or-btn">Add OR Gate</button>
+        <button id="add-not-btn">Add NOT Gate</button>
+        <button id="add-light-btn">Add Light</button>
+    </section>
+
+    <!-- Canvas area -->
+    <section id="canvas-container">
+        <div id="canvas">
+            <!-- SVG layer for wires -->
+            <svg id="wires">
+              
+            </svg>
+
+            <!-- Container for all component HTML elements -->
+            <div id="components">
+            </div>
+        </div>
+    </section>
+  </main>
+  <script src="main.js"></script>
+</body>
+</html>

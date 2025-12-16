@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  background: #f7f7f8;
+  color: #111;
+}
+
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3rem;
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+}
+
+h2 {
+  margin: 0 0 0.75rem;
+}
+
+section {
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+
+section + section {
+  margin-top: 1rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    margin-bottom: 1rem;    
+}
+
+/* Canvas container section */
+#canvas-container {
+  position: absolute;
+  width: 1000px;                    /* Fixed width of the workspace */
+  height: 600px;                    /* Fixed height of the workspace */
+  margin-top: 1rem;
+  padding: 1rem;
+}
+
+/* The canvas itself */
+#canvas {
+  position: absolute;               /* Allows absolutely positioned components inside */
+  width: 100%;                    /* Fixed width of the workspace */
+  height: 100%;                    /* Fixed height of the workspace */
+  top: 0;
+  left: 0;
+  border: 2px solid #ccc;           /* Visible border for workspace */
+  border-radius: 8px;
+  background-color: white;        /* Light background for contrast */
+  overflow: hidden;                 /* Prevent components from overflowing */
+}
+
+/* SVG layer for wires */
+#canvas svg#wires {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;             /* Allows clicks to pass through to components */
+  overflow: visible;
+}
+
+/* Container for components */
+#components {
+  position: absolute;               /* So children can be positioned absolutely */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.terminal {
+  position: absolute;
+  background-color: gray;
+  border-radius: 100%;
+  width: 1rem;
+  height: 1rem;
+}
+
+.switch-container {
+  position: absolute;
+  width: 4rem;
+  height: 2rem;
+}
+
+.switch {
+    position: absolute;
+    background-color: grey;
+    width: 4rem;
+    height: 2rem;
+    border-radius: 50px;
+    margin-bottom: 1rem;
+}
+
+.switch-container .terminal {
+  right: -1.5rem;
+  top: 25%;
+}
+
+.terminal.on {
+  border: 3px solid yellowgreen;
+}
+
+.switch .thumb {
+    position: absolute;
+    background-color: white;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    top: 0.25rem;
+}
+
+/* When switch is off */
+.switch.off .thumb {
+    left: 0.25rem;
+    right: auto;
+}
+
+/* When switch is on */
+.switch.on .thumb {
+    right: 0.25rem;
+    left: auto;
+}
+
+.gate-button {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+.gate-button.selected {
+    background-color: #333; /* darker grey */
+    color: white;
+}
+
+.light-container {
+  position: absolute;
+  width: 2rem;
+  height: 2rem;
+}
+
+/* The bulb itself */
+.bulb {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background-color: gray;
+}
+
+.bulb.on {
+  background-color: yellowgreen;
+  box-shadow: 0 0 15px yellowgreen;
+}
+
+/* Input terminal */
+.light-container .terminal {
+  left: -1.5rem;
+  top: 25%;
+}
+
+.wire {
+  stroke: gray;
+  stroke-width: 0.25rem;
+  stroke-linecap: round;
+  pointer-events: all;
+  z-index: 1000;
+}
+
+.wire.on {
+  stroke-width: 0.3rem;
+  stroke: yellowgreen
+}
+
+.gate-container {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;      /* spacing between dock, gate, and output */
+  width: 5rem;       /* adjust for overall gate width */
+  height: 4rem;      /* adjust for number of input terminals */
+}
+
+.input-dock {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  height: 100%;
+  width: 1rem;
+  align-items: center;
+}
+
+.and-gate {
+  position: relative;
+  width: 3rem;      
+  height: 100%;
+  background-color: #555;
+  border-top-left-radius: 0.5rem;
+  border-bottom-left-radius: 0.5rem;
+  border-top-right-radius: 2rem;
+  border-bottom-right-radius: 2rem;
+}
+
+.or-gate {
+  position: relative;
+  width: 3rem;      
+  height: 100%;
+  background-color: #555;
+  clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
+  box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+}
+
+.not-gate {
+  position: relative;
+  width: 3rem;      
+  height: 100%;
+  background-color: #555;
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+  box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+}
+
+.gate-container .terminal.input {
+  position: relative;
+}
+
+.gate-container .terminal.output {
+  right: -1rem;
+}

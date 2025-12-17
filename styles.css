@@ -1,3 +1,23 @@
+:root {
+  --color-page-bg: #f7f7f8;
+  --color-text-primary: #111;
+  --color-surface: #fff;
+  --color-surface-border: #e3e3e3;
+  --color-surface-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  --color-workspace-border: #ccc;
+  --color-component-neutral: gray;
+  --color-switch-bg: grey;
+  --color-gate-body: #555;
+  --color-on: yellowgreen;
+  --color-button-selected: #333;
+  --shadow-gate-inset: inset 0 0 3px rgba(0, 0, 0, 0.4);
+  --radius-panel: 8px;
+  --terminal-size: 1rem;
+  --light-size: 2rem;
+  --gate-width: 3rem;
+  --gate-container-size: 4rem;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -5,8 +25,8 @@
 body {
   margin: 0;
   font-family: system-ui, -apple-system, sans-serif;
-  background: #f7f7f8;
-  color: #111;
+  background: var(--color-page-bg);
+  color: var(--color-text-primary);
 }
 
 .page {
@@ -24,11 +44,11 @@ h2 {
 }
 
 section {
-  background: #fff;
-  border: 1px solid #e3e3e3;
-  border-radius: 8px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-surface-border);
+  border-radius: var(--radius-panel);
   padding: 1rem 1.25rem;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--color-surface-shadow);
 }
 
 section + section {
@@ -58,9 +78,9 @@ section + section {
   height: 100%;                    /* Fixed height of the workspace */
   top: 0;
   left: 0;
-  border: 2px solid #ccc;           /* Visible border for workspace */
-  border-radius: 8px;
-  background-color: white;        /* Light background for contrast */
+  border: 2px solid var(--color-workspace-border);           /* Visible border for workspace */
+  border-radius: var(--radius-panel);
+  background-color: var(--color-surface);        /* Light background for contrast */
   overflow: hidden;                 /* Prevent components from overflowing */
 }
 
@@ -86,10 +106,10 @@ section + section {
 
 .terminal {
   position: absolute;
-  background-color: gray;
+  background-color: var(--color-component-neutral);
   border-radius: 100%;
-  width: 1rem;
-  height: 1rem;
+  width: var(--terminal-size);
+  height: var(--terminal-size);
 }
 
 .switch-container {
@@ -100,7 +120,7 @@ section + section {
 
 .switch {
     position: absolute;
-    background-color: grey;
+    background-color: var(--color-switch-bg);
     width: 4rem;
     height: 2rem;
     border-radius: 50px;
@@ -113,12 +133,12 @@ section + section {
 }
 
 .terminal.on {
-  border: 3px solid yellowgreen;
+  border: 3px solid var(--color-on);
 }
 
 .switch .thumb {
     position: absolute;
-    background-color: white;
+    background-color: var(--color-surface);
     width: 1.5rem;
     height: 1.5rem;
     border-radius: 50%;
@@ -141,7 +161,7 @@ section + section {
     padding: 0.5rem 1rem;
     border: none;
     border-radius: 6px;
-    color: white;
+    color: var(--color-surface);
     cursor: pointer;
     font-weight: bold;
     font-size: 1rem;
@@ -149,27 +169,27 @@ section + section {
 }
 
 .gate-button.selected {
-    background-color: #333; /* darker grey */
-    color: white;
+    background-color: var(--color-button-selected); /* darker grey */
+    color: var(--color-surface);
 }
 
 .light-container {
   position: absolute;
-  width: 2rem;
-  height: 2rem;
+  width: var(--light-size);
+  height: var(--light-size);
 }
 
 /* The bulb itself */
 .bulb {
-  width: 2rem;
-  height: 2rem;
+  width: var(--light-size);
+  height: var(--light-size);
   border-radius: 50%;
-  background-color: gray;
+  background-color: var(--color-component-neutral);
 }
 
 .bulb.on {
-  background-color: yellowgreen;
-  box-shadow: 0 0 15px yellowgreen;
+  background-color: var(--color-on);
+  box-shadow: 0 0 15px var(--color-on);
 }
 
 /* Input terminal */
@@ -179,7 +199,7 @@ section + section {
 }
 
 .wire {
-  stroke: gray;
+  stroke: var(--color-component-neutral);
   stroke-width: 0.25rem;
   stroke-linecap: round;
   pointer-events: all;
@@ -188,7 +208,7 @@ section + section {
 
 .wire.on {
   stroke-width: 0.3rem;
-  stroke: yellowgreen
+  stroke: var(--color-on)
 }
 
 .gate-container {
@@ -196,8 +216,8 @@ section + section {
   display: flex;
   align-items: center;
   gap: 0.5rem;      /* spacing between dock, gate, and output */
-  width: 5rem;       /* adjust for overall gate width */
-  height: 4rem;      /* adjust for number of input terminals */
+  width: var(--gate-container-size);       /* adjust for overall gate width */
+  height: var(--gate-container-size);      /* adjust for number of input terminals */
 }
 
 .input-dock {
@@ -211,9 +231,9 @@ section + section {
 
 .and-gate {
   position: relative;
-  width: 3rem;      
+  width: var(--gate-width);      
   height: 100%;
-  background-color: #555;
+  background-color: var(--color-gate-body);
   border-top-left-radius: 0.5rem;
   border-bottom-left-radius: 0.5rem;
   border-top-right-radius: 2rem;
@@ -222,26 +242,26 @@ section + section {
 
 .or-gate {
   position: relative;
-  width: 3rem;      
+  width: var(--gate-width);      
   height: 100%;
-  background-color: #555;
+  background-color: var(--color-gate-body);
   clip-path: polygon(75% 0%, 100% 50%, 75% 100%, 0% 100%, 25% 50%, 0% 0%);
-  box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+  box-shadow: var(--shadow-gate-inset);
 }
 
 .not-gate {
   position: relative;
-  width: 3rem;      
+  width: var(--gate-width);      
   height: 100%;
-  background-color: #555;
+  background-color: var(--color-gate-body);
   clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
-  box-shadow: inset 0 0 3px rgba(0,0,0,0.4);
+  box-shadow: var(--shadow-gate-inset);
 }
 
 .gate-container .terminal.input {
-  position: relative;
+  position: static;
 }
 
 .gate-container .terminal.output {
-  right: -1rem;
+  right: -1.5rem;
 }

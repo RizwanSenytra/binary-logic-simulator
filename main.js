@@ -4,9 +4,11 @@ const addLightBtn = document.getElementById("add-light-btn");
 const addAndBtn = document.getElementById("add-and-btn");
 const addOrBtn = document.getElementById("add-or-btn");
 const addNotBtn = document.getElementById("add-not-btn");
+const deleteBtn = document.getElementById("delete-btn");
 const componentContainer = document.getElementById("components");
 const canvas = document.getElementById("canvas");
 const svgLayer = document.getElementById("wires");
+let selectedElement = null;
 
 
 
@@ -87,6 +89,31 @@ function createWire(x1, y1, x2, y2) {
     return wire
 }
 
+function deleteComponent(component) {
+
+    function removeWire(wireEl) {
+        wireEl.remove();
+        wireEl.to.wire = null;
+        updateTerminal(wireEl.to);
+        wireEl.from.wires = wireEl.from.wires.filter(el => el !== wireEl);
+        updateTerminal(wireEl.from);
+        return
+    }
+
+    if (component.classList.contains('wire')) {
+        removeWire(component);
+        return
+    }
+
+    const terminals = component.querySelectorAll(".terminal") 
+    terminals.forEach(t => {
+        if (t.classList.contains("input") && t.wire) removeWire(t.wire);
+        if (t.classList.contains("output") && t.wires?.length) t.wires.forEach(w => removeWire(w));        
+    });
+    component.remove();
+
+   console.log(`${component} deleted`)
+}
 
 
 // POWER
@@ -96,7 +123,11 @@ function updateTerminal(terminal) {
     if(!terminal.classList.contains('terminal')) {return}
 
     if(terminal.classList.contains('input')) {
-        if (terminal.wire === null) {return};
+        if (terminal.wire === null) {
+            terminal.classList.remove('on');
+            if (terminal.onUpdate) terminal.onUpdate(terminal.classList.contains('on'));
+            return
+        };
         terminal.classList.toggle('on', terminal.wire.classList.contains('on'));
         if (terminal.onUpdate) terminal.onUpdate(terminal.classList.contains('on'));
     }
@@ -150,6 +181,7 @@ function addTerminal(type, container) {
 
             wire.from = terminal;
             wire.to = null;
+            wire.classList.add('selectable')
             wire.classList.toggle('on', terminal.classList.contains('on'));
             terminal.wires.push(wire);
 
@@ -217,6 +249,7 @@ function addSwitch(container) {
     //create switch container
     const switchContainer = document.createElement('div');
     switchContainer.classList.add('switch-container');
+    switchContainer.classList.add('selectable');
     
     //create switch
     const switchElement = document.createElement('div');
@@ -247,6 +280,7 @@ function addLight(container) {
     //create light container
     const lightContainer = document.createElement('div');
     lightContainer.classList.add('light-container');
+    lightContainer.classList.add('selectable');
 
     //add bulb
     const bulbElement = document.createElement('div');
@@ -268,6 +302,7 @@ function addNotGate(container) {
     //create gate container
     const gateContainer = document.createElement('div');
     gateContainer.classList.add('gate-container');
+    gateContainer.classList.add('selectable');
 
     //add input dock
     const inputDock = document.createElement('div');
@@ -282,12 +317,12 @@ function addNotGate(container) {
     //add terminals
     const inputTerminal = addTerminal('input', inputDock);
     inputTerminal.onUpdate = (state) => {
-        const desired = !state;
-        const current = outputTerminal.classList.contains('on');
-        if (desired === current) return;
-    
+        if (!inputTerminal.wire) {
+            outputTerminal.classList.remove('on');
+            return
+        }
         requestAnimationFrame(() => {
-            toggleTerminal(outputTerminal, desired);
+            toggleTerminal(outputTerminal, !state);
         });
     };  
 
@@ -301,6 +336,7 @@ function addAndGate(container) {
     //create gate container
     const gateContainer = document.createElement('div');
     gateContainer.classList.add('gate-container');
+    gateContainer.classList.add('selectable');
 
     //add input dock
     const inputDock = document.createElement('div');
@@ -341,6 +377,7 @@ function addOrGate(container) {
     //create gate container
     const gateContainer = document.createElement('div');
     gateContainer.classList.add('gate-container');
+    gateContainer.classList.add('selectable');
 
     //add input dock
     const inputDock = document.createElement('div');
@@ -399,4 +436,28 @@ addOrBtn.addEventListener("click", () => {
 
 addNotBtn.addEventListener("click", () => {
     addNotGate(componentContainer);
+})
+
+document.addEventListener("click", (e) => {
+
+    const deleteBtn = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.id === 'delete-btn');
+    if (deleteBtn) {return}
+
+    const element = document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.classList.contains('selectable'));
+    if (element) {
+        if (selectedElement) {selectedElement.classList.remove('selected')}
+        selectedElement = element;
+        selectedElement.classList.add('selected')
+    } else {
+        if (selectedElement) {selectedElement.classList.remove('selected')}
+        selectedElement = null;
+    }
+
+    console.log(selectedElement);
+
+})
+
+deleteBtn.addEventListener("click", () => {
+    deleteComponent(selectedElement);
+    selectedElement = null;
 })
